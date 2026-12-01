@@ -1,0 +1,177 @@
+{
+  "artboards": [
+    {
+      "file": "V3.dc.html",
+      "x": 0,
+      "y": 5300,
+      "w": 1440,
+      "h": 900,
+      "title": "V3 Glass · Desktop live flow (beach → villa)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "V3Step2.dc.html",
+      "x": 1520,
+      "y": 5300,
+      "w": 1440,
+      "h": 900,
+      "title": "V3 Glass · Desktop Step 2 preview",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "V3Mobile1.dc.html",
+      "x": 0,
+      "y": 6620,
+      "w": 390,
+      "h": 844,
+      "title": "V3 Glass · Mobile live flow",
+      "is_interactive": true
+    },
+    {
+      "file": "V3Mobile2.dc.html",
+      "x": 470,
+      "y": 6620,
+      "w": 390,
+      "h": 844,
+      "title": "V3 Glass · Mobile Step 2 preview",
+      "is_interactive": true
+    },
+    {
+      "file": "V3MobileAlt.dc.html",
+      "x": 940,
+      "y": 6620,
+      "w": 390,
+      "h": 844,
+      "title": "V3 Glass · Mobile alt (headline top, button bottom)",
+      "is_interactive": true
+    },
+    {
+      "file": "V4.dc.html",
+      "x": 0,
+      "y": 8000,
+      "w": 1440,
+      "h": 900,
+      "title": "V4 Villa · Desktop live flow",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "V4Step2.dc.html",
+      "x": 1520,
+      "y": 8000,
+      "w": 1440,
+      "h": 900,
+      "title": "V4 Villa · Desktop Step 2 preview",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "V4Mobile1.dc.html",
+      "x": 0,
+      "y": 9320,
+      "w": 390,
+      "h": 844,
+      "title": "V4 Villa · Mobile live flow",
+      "is_interactive": true
+    },
+    {
+      "file": "V4Mobile2.dc.html",
+      "x": 470,
+      "y": 9320,
+      "w": 390,
+      "h": 844,
+      "title": "V4 Villa · Mobile Step 2 preview",
+      "is_interactive": true
+    },
+    {
+      "file": "V5.dc.html",
+      "x": 0,
+      "y": 10700,
+      "w": 1440,
+      "h": 900,
+      "title": "V5 · Screen 1 — Hero + form only",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "V5Mobile.dc.html",
+      "x": 3040,
+      "y": 10700,
+      "w": 390,
+      "h": 844,
+      "title": "V5 Mobile · Screen 1 — Hero only",
+      "is_interactive": true
+    },
+    {
+      "file": "V5Step2.dc.html",
+      "x": 1520,
+      "y": 10700,
+      "w": 1440,
+      "h": 6300,
+      "title": "V5 · Screen 2 — Step 2 form + full details",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "V5Mobile2.dc.html",
+      "x": 3510,
+      "y": 10700,
+      "w": 390,
+      "h": 8000,
+      "title": "V5 Mobile · Screen 2 — full details",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "v3title",
+      "x": 0,
+      "y": 5000,
+      "w": 240,
+      "maxW": 2960,
+      "text": "Version 3 · Glass form · Playfair Display + Urbanist",
+      "kind": "title1"
+    },
+    {
+      "id": "v3mobile",
+      "x": 0,
+      "y": 6320,
+      "w": 240,
+      "maxW": 860,
+      "text": "Version 3 · Mobile",
+      "kind": "title1"
+    },
+    {
+      "id": "v4title",
+      "x": 0,
+      "y": 7700,
+      "w": 240,
+      "maxW": 2960,
+      "text": "Version 4 · Villa · content anchored to the bottom",
+      "kind": "title1"
+    },
+    {
+      "id": "v4mobile",
+      "x": 0,
+      "y": 9020,
+      "w": 240,
+      "maxW": 860,
+      "text": "Version 4 · Mobile",
+      "kind": "title1"
+    },
+    {
+      "id": "v5title",
+      "x": 0,
+      "y": 10400,
+      "w": 240,
+      "maxW": 3900,
+      "text": "Version 5 · Hero first, full details after Step 1",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}
