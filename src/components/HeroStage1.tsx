@@ -94,7 +94,6 @@ export function HeroStage1({
           <div className="fs-copy">
             <div className="m-top fs-rise d1">
               <p className="m-eyebrow">
-                <span aria-hidden="true" />
                 Premium Holiday Homes · India
               </p>
               <h1 className="m-h1 fs-display">Co-own Luxury Properties.</h1>
@@ -108,7 +107,6 @@ export function HeroStage1({
             </div>
 
             <p className="fs-eyebrow fs-rise d1">
-              <span aria-hidden="true" />
               Fractional Ownership · Premium Holiday Homes
             </p>
             <h1 className="s1-h1 fs-display fs-rise d2">
