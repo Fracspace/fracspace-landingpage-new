@@ -85,7 +85,6 @@ export function HeroStage2({
         <div className="fs-body">
           <div className="fs-copy">
             <p className="fs-eyebrow s2-eyebrow fs-rise d1">
-              <span aria-hidden="true" />
               {greeting}
             </p>
             <h1 id="fs-s2-title" className="s2-h1 fs-display fs-rise d2">

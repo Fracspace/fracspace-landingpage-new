@@ -13,7 +13,14 @@ export interface LeadFormValues {
 export type LeadField = keyof LeadFormValues;
 export type LeadFormErrors = Partial<Record<LeadField, string>>;
 
-export interface LeadPayload extends LeadFormValues {
+export interface LeadPayload {
+  name: string;
+  phone: string;
+  email?: string;
+  city?: string;
+  budget?: string;
+  interestedProperty?: string;
+  timeline?: string;
   source: "investments-landing";
 }
 
@@ -142,13 +149,30 @@ export async function verifyPhoneOtp(
   return { verified: true, message: data?.message };
 }
 
-/**
- * Hook point: swap the body for the existing site's lead API call (keep the payload shape).
- */
-export async function submitLead(payload: LeadPayload): Promise<LeadPayload> {
-  return new Promise((resolve) => {
-    setTimeout(() => resolve(payload), 900);
+export interface LeadSubmitResponse {
+  success: boolean;
+  message?: string;
+  data?: { id: string };
+}
+
+export async function submitLead(
+  payload: LeadPayload
+): Promise<LeadSubmitResponse> {
+  const res = await fetch("/api/enquiry", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(10000),
   });
+
+  const data: LeadSubmitResponse | null = await res.json().catch(() => null);
+  if (!res.ok || data?.success === false) {
+    throw new Error(
+      data?.message || "Something went wrong. Please try again in a moment."
+    );
+  }
+
+  return data ?? { success: true };
 }
 
 declare global {

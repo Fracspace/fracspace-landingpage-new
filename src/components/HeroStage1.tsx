@@ -76,9 +76,8 @@ export function HeroStage1({
   const canSendOtp = /^[6-9]\d{9}$/.test(values.phone.trim());
   return (
     <section
-      className={`fs-stage fs-s1 ${active ? "fs-on" : "fs-off"} ${
-        mobileOpen ? "m-open" : ""
-      }`}
+      className={`fs-stage fs-s1 ${active ? "fs-on" : "fs-off"} ${mobileOpen ? "m-open" : ""
+        }`}
       aria-labelledby="fs-s1-title"
     >
       <img
@@ -290,9 +289,8 @@ export function HeroStage1({
                   <input
                     id="fs-otp"
                     ref={otpRef}
-                    className={`fs-input fs-otp-input ${
-                      otpError ? "is-err" : ""
-                    }`}
+                    className={`fs-input fs-otp-input ${otpError ? "is-err" : ""
+                      }`}
                     type="text"
                     inputMode="numeric"
                     autoComplete="one-time-code"

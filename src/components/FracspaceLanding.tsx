@@ -144,17 +144,12 @@ export function FracspaceLanding() {
       });
   }, [focusLater, otpSending, values]);
 
-  const handleVerifyOtp = useCallback(
-    (advanceOnSuccess = false) => {
-      if (otp.length < 4) {
-        setOtpError("Enter the OTP sent to your number.");
-        focusLater(() => otpRef.current, 0);
-        return;
-      }
+  const completePhoneVerification = useCallback(
+    (code: string, advanceToStep2: boolean) => {
       if (otpVerifying) return;
       setOtpVerifying(true);
       setOtpError("");
-      verifyPhoneOtp(`+91${values.phone}`, otp)
+      verifyPhoneOtp(`+91${values.phone}`, code)
         .then((res) => {
           setOtpVerifying(false);
           if (!res.verified) {
@@ -166,7 +161,17 @@ export function FracspaceLanding() {
           }
           setPhoneVerified(true);
           setOtpError("");
-          if (advanceOnSuccess) {
+
+          // Capture Step 1 lead (name + verified phone) immediately
+          submitLead({
+            name: values.name.trim(),
+            phone: `+91${values.phone}`,
+            source: "investments-landing",
+          }).catch(() => {
+            // Non-blocking: do not prevent user from proceeding to Step 2
+          });
+
+          if (advanceToStep2) {
             setStep("2");
             setErrors({});
             trackLeadEvent("fracspace_lead_step1", { lead_step: 1 });
@@ -178,7 +183,19 @@ export function FracspaceLanding() {
           setOtpError("Verification failed. Please try again.");
         });
     },
-    [focusLater, otp, otpVerifying, values.phone]
+    [focusLater, otpVerifying, values.name, values.phone]
+  );
+
+  const handleVerifyOtp = useCallback(
+    (advanceOnSuccess = false) => {
+      if (otp.length < 4) {
+        setOtpError("Enter the OTP sent to your number.");
+        focusLater(() => otpRef.current, 0);
+        return;
+      }
+      completePhoneVerification(otp, advanceOnSuccess);
+    },
+    [completePhoneVerification, focusLater, otp]
   );
 
   const handleResetPhoneVerification = useCallback(() => {
@@ -229,6 +246,7 @@ export function FracspaceLanding() {
       focusLater(() => emailRef.current, 420);
     },
     [
+      consent,
       focusLater,
       handleSendOtp,
       handleVerifyOtp,
@@ -314,11 +332,13 @@ export function FracspaceLanding() {
           setStep("done");
           focusLater(() => doneRef.current, 420);
         })
-        .catch(() => {
+        .catch((err: unknown) => {
           setSubmitting(false);
-          setErrors({
-            email: "Something went wrong. Please try again in a moment.",
-          });
+          const msg =
+            err instanceof Error && err.message
+              ? err.message
+              : "Something went wrong. Please try again in a moment.";
+          setErrors({ email: msg });
         });
     },
     [focusLater, submitting, values]
@@ -410,26 +430,7 @@ export function FracspaceLanding() {
             setOtp(val);
             if (otpError) setOtpError("");
             if (val.length === 6 && !otpVerifying && !phoneVerified) {
-              setOtpVerifying(true);
-              verifyPhoneOtp(`+91${values.phone}`, val)
-                .then((res) => {
-                  setOtpVerifying(false);
-                  if (!res.verified) {
-                    setOtpError("Invalid OTP. Please check and try again.");
-                    focusLater(() => otpRef.current, 0);
-                    return;
-                  }
-                  setPhoneVerified(true);
-                  setOtpError("");
-                  setStep("2");
-                  setErrors({});
-                  trackLeadEvent("fracspace_lead_step1", { lead_step: 1 });
-                  focusLater(() => emailRef.current, 420);
-                })
-                .catch(() => {
-                  setOtpVerifying(false);
-                  setOtpError("Verification failed. Please try again.");
-                });
+              completePhoneVerification(val, true);
             }
           }}
           onSendOtp={handleSendOtp}

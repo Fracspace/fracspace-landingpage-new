@@ -1349,12 +1349,6 @@ select.fs-input optgroup {
   font-size: 15px;
   color: rgba(255, 255, 255, 0.9);
 }
-.pg-checks li::before {
-  content: "";
-  width: 18px;
-  height: 1px;
-  background: #7B88E0;
-}
 .pg-dash {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.16);

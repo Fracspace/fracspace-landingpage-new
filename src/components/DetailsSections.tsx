@@ -205,7 +205,6 @@ export function DetailsSections({ onScrollToTop }: DetailsSectionsProps) {
       >
         <div className="pg-in">
           <p className="pg-eyebrow">
-            <span aria-hidden="true" />
             Why Invest With Fracspace
           </p>
           <h2 id="pg-why-h" className="pg-h2 fs-display">
@@ -233,7 +232,6 @@ export function DetailsSections({ onScrollToTop }: DetailsSectionsProps) {
           <div className="pg-head-row">
             <div>
               <p className="pg-eyebrow">
-                <span aria-hidden="true" />
                 Featured Properties
               </p>
               <h2 id="pg-props-h" className="pg-h2 fs-display">
@@ -308,7 +306,6 @@ export function DetailsSections({ onScrollToTop }: DetailsSectionsProps) {
         <div className="pg-in pg-split">
           <div>
             <p className="pg-eyebrow">
-              <span aria-hidden="true" />
               Investor Dashboard
             </p>
             <h2 id="pg-dash-h" className="pg-h2 fs-display">
@@ -404,7 +401,6 @@ export function DetailsSections({ onScrollToTop }: DetailsSectionsProps) {
       >
         <div className="pg-in">
           <p className="pg-eyebrow">
-            <span aria-hidden="true" />
             How It Works
           </p>
           <h2 id="pg-how-h" className="pg-h2 fs-display">
@@ -426,7 +422,6 @@ export function DetailsSections({ onScrollToTop }: DetailsSectionsProps) {
       <section className="pg-sec" aria-labelledby="pg-cmp-h">
         <div className="pg-in">
           <p className="pg-eyebrow" style={{ justifyContent: "center" }}>
-            <span aria-hidden="true" />
             The Smarter Way to Own
           </p>
           <h2
@@ -479,7 +474,6 @@ export function DetailsSections({ onScrollToTop }: DetailsSectionsProps) {
           <div className="pg-head-row">
             <div>
               <p className="pg-eyebrow">
-                <span aria-hidden="true" />
                 Investor Stories
               </p>
               <h2 id="pg-tst-h" className="pg-h2 fs-display">
@@ -531,7 +525,6 @@ export function DetailsSections({ onScrollToTop }: DetailsSectionsProps) {
             className="pg-eyebrow"
             style={{ justifyContent: "center", color: "#C3CAF5" }}
           >
-            <span aria-hidden="true" />
             Begin Today
           </p>
           <h2
