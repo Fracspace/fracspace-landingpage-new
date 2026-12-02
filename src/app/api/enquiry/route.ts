@@ -8,11 +8,19 @@ export async function POST(req: Request) {
     const body = await req.json();
     const apiKey = process.env.FRACSPACE_API_KEY || "Fracspace@2024";
 
-    const payload: Record<string, unknown> = {
-      name: body.name,
-      phone: body.phone,
-      source: body.source || "investments-landing",
-    };
+    const payload: Record<string, unknown> = {};
+
+    if (body.id && body.token) {
+      // Step 2: update existing enquiry using id + token
+      payload.id = body.id;
+      payload.token = body.token;
+    } else {
+      // Step 1 (or single-call fallback): create enquiry
+      payload.name = body.name;
+      payload.phone = body.phone;
+      payload.source = body.source || "investments-landing";
+    }
+
     if (body.email) payload.email = body.email;
     if (body.city) payload.city = body.city;
     if (body.budget) payload.budget = body.budget;

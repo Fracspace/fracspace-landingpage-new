@@ -53,6 +53,10 @@ export function FracspaceLanding() {
   const [resendSeconds, setResendSeconds] = useState(0);
   const [consent, setConsent] = useState(false);
   const [consentError, setConsentError] = useState("");
+  const [enquirySession, setEnquirySession] = useState<{
+    id: string;
+    token: string;
+  } | null>(null);
 
   const heroRef = useRef<HTMLDivElement>(null);
   const revealRef = useRef<HTMLButtonElement>(null);
@@ -162,14 +166,23 @@ export function FracspaceLanding() {
           setPhoneVerified(true);
           setOtpError("");
 
-          // Capture Step 1 lead (name + verified phone) immediately
+          // Capture Step 1 lead (name + verified phone) and store id + token for Step 2 update
           submitLead({
             name: values.name.trim(),
             phone: `+91${values.phone}`,
             source: "investments-landing",
-          }).catch(() => {
-            // Non-blocking: do not prevent user from proceeding to Step 2
-          });
+          })
+            .then((leadRes) => {
+              if (leadRes.data?.id && leadRes.data?.token) {
+                setEnquirySession({
+                  id: leadRes.data.id,
+                  token: leadRes.data.token,
+                });
+              }
+            })
+            .catch(() => {
+              // Non-blocking: Step 2 will fall back to full submission if Step 1 failed
+            });
 
           if (advanceToStep2) {
             setStep("2");
@@ -306,16 +319,26 @@ export function FracspaceLanding() {
         return;
       }
 
-      const payload = {
-        name: values.name.trim(),
-        phone: `+91${values.phone}`,
-        email: values.email.trim(),
-        city: values.city.trim(),
-        budget: values.budget,
-        interestedProperty: values.interestedProperty,
-        timeline: values.timeline,
-        source: "investments-landing" as const,
-      };
+      const payload = enquirySession
+        ? {
+            id: enquirySession.id,
+            token: enquirySession.token,
+            email: values.email.trim(),
+            city: values.city.trim(),
+            budget: values.budget,
+            interestedProperty: values.interestedProperty,
+            timeline: values.timeline,
+          }
+        : {
+            name: values.name.trim(),
+            phone: `+91${values.phone}`,
+            email: values.email.trim(),
+            city: values.city.trim(),
+            budget: values.budget,
+            interestedProperty: values.interestedProperty,
+            timeline: values.timeline,
+            source: "investments-landing" as const,
+          };
 
       setSubmitting(true);
       setErrors({});
@@ -341,7 +364,7 @@ export function FracspaceLanding() {
           setErrors({ email: msg });
         });
     },
-    [focusLater, submitting, values]
+    [enquirySession, focusLater, submitting, values]
   );
 
   const handleRevealMobile = useCallback(() => {

@@ -14,14 +14,16 @@ export type LeadField = keyof LeadFormValues;
 export type LeadFormErrors = Partial<Record<LeadField, string>>;
 
 export interface LeadPayload {
-  name: string;
-  phone: string;
+  id?: string;
+  token?: string;
+  name?: string;
+  phone?: string;
   email?: string;
   city?: string;
   budget?: string;
   interestedProperty?: string;
   timeline?: string;
-  source: "investments-landing";
+  source?: "investments-landing";
 }
 
 export const BUDGET_LABELS: Record<string, string> = {
@@ -152,7 +154,7 @@ export async function verifyPhoneOtp(
 export interface LeadSubmitResponse {
   success: boolean;
   message?: string;
-  data?: { id: string };
+  data?: { id: string; token?: string };
 }
 
 export async function submitLead(
