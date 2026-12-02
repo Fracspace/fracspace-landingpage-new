@@ -191,6 +191,9 @@ export function FloatingEnquiryWidget({
                       <option value="" disabled>
                         Select a property
                       </option>
+                      <option value="Fracspace Estate">
+                        Fracspace Estate · South Hyderabad
+                      </option>
                       <option value="Manipal River Club">
                         Manipal River Club · Udupi
                       </option>

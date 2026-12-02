@@ -72,6 +72,13 @@ export function FracspaceLanding() {
   const doneRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("step");
+    if (param === "2" || param === "done") {
+      setStep(param);
+    }
+  }, []);
+
+  useEffect(() => {
     const el = heroRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     const obs = new IntersectionObserver(

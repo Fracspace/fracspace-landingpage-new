@@ -59,6 +59,18 @@ const WHY_CARDS = [
 
 const PROPERTIES = [
   {
+    image: "/assets/fracspace-estate.jpg",
+    alt: "Aerial view of Fracspace Estate in South Hyderabad",
+    badge: "Featured",
+    location: "South Hyderabad, Telangana",
+    title: "Fracspace Estate",
+    desc: "Timmapur, Airport–Shadnagar Corridor, off NH44, South Hyderabad.",
+    startsFrom: "₹25 Lakhs",
+    yield: "8–12%",
+    appreciation: "12–20%",
+    cta: "Enquire about Estate",
+  },
+  {
     image: "/assets/manipal-river-club.jpg",
     alt: "Aerial view of Manipal River Club riverside luxury retreat",
     badge: "New Launch",
