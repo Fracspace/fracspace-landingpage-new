@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Poppins } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -40,7 +41,10 @@ export default function RootLayout({
       lang="en"
       className={`${montserrat.variable} ${poppins.variable} scroll-smooth`}
     >
-      <body className="m-0 bg-[#0A1450] antialiased">{children}</body>
+      <body className="m-0 bg-[#0A1450] antialiased">
+        {children}
+        <Script src="/fracspace-chat.js" strategy="afterInteractive" />
+      </body>
     </html>
   );
 }
