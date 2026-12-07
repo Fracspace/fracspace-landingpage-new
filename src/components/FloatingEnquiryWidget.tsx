@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import {
   BUDGET_LABELS,
   formatIndianPhone,
+  type FeaturedProperty,
   type LeadField,
   type LeadFormErrors,
   type LeadFormValues,
@@ -22,6 +23,7 @@ interface FloatingEnquiryWidgetProps {
   submitting: boolean;
   values: LeadFormValues;
   errors: LeadFormErrors;
+  properties: FeaturedProperty[];
   onFieldChange: (field: LeadField, value: string) => void;
   onSubmit: (e: FormEvent<HTMLFormElement>) => void;
 }
@@ -32,6 +34,7 @@ export function FloatingEnquiryWidget({
   submitting,
   values,
   errors,
+  properties,
   onFieldChange,
   onSubmit,
 }: FloatingEnquiryWidgetProps) {
@@ -191,15 +194,11 @@ export function FloatingEnquiryWidget({
                       <option value="" disabled>
                         Select a property
                       </option>
-                      <option value="Fracspace Estate">
-                        Fracspace Estate · South Hyderabad
-                      </option>
-                      <option value="Manipal River Club">
-                        Manipal River Club · Udupi
-                      </option>
-                      <option value="Alleppey Backwater Resort">
-                        Alleppey Backwaters · Kerala
-                      </option>
+                      {properties.map((p) => (
+                        <option key={p.id} value={p.name}>
+                          {p.name}
+                        </option>
+                      ))}
                       <option value="Open to all properties">
                         Open to all properties
                       </option>

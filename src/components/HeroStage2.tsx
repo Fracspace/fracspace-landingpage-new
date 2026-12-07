@@ -4,6 +4,7 @@ import type { FormEvent, RefObject } from "react";
 import {
   BUDGET_LABELS,
   formatIndianPhone,
+  type FeaturedProperty,
   type LeadField,
   type LeadFormErrors,
   type LeadFormValues,
@@ -22,6 +23,7 @@ interface HeroStage2Props {
   submitting: boolean;
   values: LeadFormValues;
   errors: LeadFormErrors;
+  properties: FeaturedProperty[];
   emailRef: RefObject<HTMLInputElement | null>;
   cityRef: RefObject<HTMLInputElement | null>;
   budgetRef: RefObject<HTMLSelectElement | null>;
@@ -39,6 +41,7 @@ export function HeroStage2({
   submitting,
   values,
   errors,
+  properties,
   emailRef,
   cityRef,
   budgetRef,
@@ -270,15 +273,11 @@ export function HeroStage2({
                         <option value="" disabled>
                           Select a property
                         </option>
-                        <option value="Fracspace Estate">
-                          Fracspace Estate · South Hyderabad
-                        </option>
-                        <option value="Manipal River Club">
-                          Manipal River Club · Udupi
-                        </option>
-                        <option value="Alleppey Backwater Resort">
-                          Alleppey Backwaters · Kerala
-                        </option>
+                        {properties.map((p) => (
+                          <option key={p.id} value={p.name}>
+                            {p.name}
+                          </option>
+                        ))}
                         <option value="Open to all properties">
                           Open to all properties
                         </option>

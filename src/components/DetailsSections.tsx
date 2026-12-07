@@ -1,10 +1,13 @@
 "use client";
 
 import type { MouseEvent } from "react";
+import type { FeaturedProperty } from "@/lib/lead";
 import { ArrowRightIcon, CheckIcon, CloseIcon } from "./Icons";
 
 interface DetailsSectionsProps {
+  properties: FeaturedProperty[];
   onScrollToTop: (e: MouseEvent<HTMLAnchorElement>) => void;
+  onSelectProperty?: (propertyName: string) => void;
 }
 
 const STATS = [
@@ -161,7 +164,11 @@ const TESTIMONIALS = [
   },
 ];
 
-export function DetailsSections({ onScrollToTop }: DetailsSectionsProps) {
+export function DetailsSections({
+  properties,
+  onScrollToTop,
+  onSelectProperty,
+}: DetailsSectionsProps) {
   return (
     <>
       {/* ================= Stats + press ================= */}
@@ -268,47 +275,67 @@ export function DetailsSections({ onScrollToTop }: DetailsSectionsProps) {
             </div>
           </div>
           <div className="pg-prop-grid">
-            {PROPERTIES.map((prop) => (
-              <article key={prop.title} className="pg-prop">
-                <div className="pg-prop-img">
-                  <img
-                    src={prop.image}
-                    alt={prop.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="pg-badge">{prop.badge}</span>
-                  <span className="pg-rep">Representative image</span>
-                </div>
-                <div className="pg-prop-body">
-                  <p className="pg-loc">{prop.location}</p>
-                  <h3 className="fs-display">{prop.title}</h3>
-                  <p className="pg-prop-desc">{prop.desc}</p>
-                  <dl className="pg-prop-stats">
-                    <div>
-                      <dt>Starts from</dt>
-                      <dd>{prop.startsFrom}</dd>
-                    </div>
-                    <div>
-                      <dt>Expected yield</dt>
-                      <dd>{prop.yield}</dd>
-                    </div>
-                    <div>
-                      <dt>5-yr appreciation</dt>
-                      <dd>{prop.appreciation}</dd>
-                    </div>
-                  </dl>
+            {properties.map((prop) => {
+              const detailHref = `https://www.fracspace.com/eachproperty?id=${encodeURIComponent(prop.id)}`;
+              return (
+                <article key={prop.id} className="pg-prop">
                   <a
-                    className="pg-link-btn"
-                    href="#fs-top"
-                    onClick={onScrollToTop}
+                    href={detailHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pg-prop-img"
+                    style={{ display: "block" }}
                   >
-                    {prop.cta}
-                    <ArrowRightIcon size={16} />
+                    <img
+                      src={prop.image}
+                      alt={prop.name}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="pg-badge">{prop.badge}</span>
                   </a>
-                </div>
-              </article>
-            ))}
+                  <div className="pg-prop-body">
+                    <p className="pg-loc">{prop.location}</p>
+                    <h3 className="fs-display">
+                      <a
+                        href={detailHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: "inherit", textDecoration: "none" }}
+                      >
+                        {prop.name}
+                      </a>
+                    </h3>
+                    <p className="pg-prop-desc">{prop.description}</p>
+                    <dl className="pg-prop-stats">
+                      <div>
+                        <dt>Starts from</dt>
+                        <dd>{prop.startsFrom}</dd>
+                      </div>
+                      <div>
+                        <dt>Expected yield</dt>
+                        <dd>{prop.yield}</dd>
+                      </div>
+                      <div>
+                        <dt>5-yr appreciation</dt>
+                        <dd>{prop.appreciation}</dd>
+                      </div>
+                    </dl>
+                    <a
+                      className="pg-link-btn"
+                      href="#fs-top"
+                      onClick={(e) => {
+                        onSelectProperty?.(prop.name);
+                        onScrollToTop(e);
+                      }}
+                    >
+                      Enquire Now
+                      <ArrowRightIcon size={16} />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

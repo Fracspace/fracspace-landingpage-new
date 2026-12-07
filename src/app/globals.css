@@ -768,37 +768,42 @@ select.fs-input optgroup {
     background: linear-gradient(180deg, rgba(5, 10, 40, 0.7) 0%, rgba(5, 10, 40, 0.3) 40%, rgba(5, 10, 40, 0.45) 100%);
   }
 
+  .fs-stage.fs-on {
+    position: relative;
+    min-height: 100svh;
+  }
+  .fs-card {
+    max-height: none;
+    overflow-y: visible;
+  }
   .fs-s1 .fs-body {
-    justify-content: stretch;
+    justify-content: flex-start;
+    gap: 20px;
   }
   .fs-s1 .s1-card {
-    display: none;
-  }
-  .fs-s1.m-open .s1-card {
     display: block;
-    animation: fsRise 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    margin-bottom: 16px;
   }
-  .fs-s1.m-open .fs-copy {
-    display: none;
-  }
-  .s1-reveal {
-    display: inline-flex;
-    margin-top: 0;
-  }
-  .fs-mback {
-    display: inline-flex;
+  .s1-reveal,
+  .fs-mback,
+  .m-foot,
+  .m-desc {
+    display: none !important;
   }
   .lbl-d {
-    display: none;
-  }
-  .lbl-m {
     display: inline;
   }
+  .lbl-m {
+    display: none;
+  }
   .fs-s1 .fs-copy {
-    flex: 1 1 auto;
+    flex: 0 0 auto;
+    min-height: auto;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: flex-start;
+    padding-top: clamp(18px, 4vh, 34px);
+    padding-bottom: 4px;
   }
   .fs-s1 .fs-copy > .fs-eyebrow,
   .fs-s1 .s1-h1,
@@ -1265,11 +1270,14 @@ select.fs-input optgroup {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #3B48B0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .pg-prop h3 {
   margin: 10px 0 0;
   font-size: 21px;
-  line-height: 1.2;
+  line-height: 1.25;
   font-weight: 600;
   color: #0A1450;
 }
@@ -1278,6 +1286,10 @@ select.fs-input optgroup {
   font-size: 14.5px;
   line-height: 1.6;
   color: #596075;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .pg-prop-stats {
   margin: auto 0 0;
@@ -1749,7 +1761,8 @@ select.fs-input optgroup {
 }
 @media (max-width: 860px) {
   .fs-hero {
-    height: clamp(600px, 100svh, 920px);
+    height: auto;
+    min-height: 100svh;
   }
   .pg-nav,
   .pg-cue {

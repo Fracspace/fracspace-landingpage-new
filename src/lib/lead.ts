@@ -151,6 +151,75 @@ export async function verifyPhoneOtp(
   return { verified: true, message: data?.message };
 }
 
+export interface FeaturedProperty {
+  id: string;
+  name: string;
+  city: string;
+  location: string;
+  description: string;
+  image: string;
+  startsFrom: string;
+  yield: string;
+  appreciation: string;
+  badge: string;
+}
+
+export const FALLBACK_PROPERTIES: FeaturedProperty[] = [
+  {
+    id: "6b0e682cd34102cc9022712f",
+    name: "FRACSPACE ESTATE",
+    city: "HYDERABAD",
+    location: "Timmapur, Airport–Shadnagar Corridor, off NH44, South Hyderabad",
+    description:
+      "Fracspace Estate is a 10,000 sq ft ultra-luxury mansion on 0.65 acre in South Hyderabad, on the fast-growing Airport–Shadnagar corridor near Timmapur.",
+    image: "/assets/fracspace-estate.jpg",
+    startsFrom: "₹25 Lakhs",
+    yield: "8–12%",
+    appreciation: "12–20%",
+    badge: "Available",
+  },
+  {
+    id: "6a5da4a9d314283bcd79a8c6",
+    name: "Manipal River Club (MRC) By Fracspace",
+    city: "MANIPAL",
+    location: "Manipal, Udupi, Karnataka",
+    description:
+      "A 2.88-acre premium riverfront recreational club in Manipal serving visiting families, alumni groups, corporate off-sites and weekend travellers.",
+    image: "/assets/manipal-river-club.jpg",
+    startsFrom: "₹15 Lakhs",
+    yield: "8–12%",
+    appreciation: "12–20%",
+    badge: "Fast Selling",
+  },
+  {
+    id: "69fac3c7e47d1b2aee13f773",
+    name: "ALLEPPEY BACKWATER COTTAGES",
+    city: "ALLEPPEY",
+    location: "Alleppey, Kerala, India",
+    description:
+      "Own Alleppey before the world rents it. 4 Private Yurt Cottages + 1 x 2 BHK Traditional Kerala Home with direct backwater view and access.",
+    image: "/assets/alleppey-backwater-resort.jpg",
+    startsFrom: "₹10 Lakhs",
+    yield: "8–12%",
+    appreciation: "12–20%",
+    badge: "Fast Selling",
+  },
+];
+
+export async function fetchFastSellingProperties(): Promise<
+  FeaturedProperty[]
+> {
+  const res = await fetch("/api/properties", {
+    method: "GET",
+    signal: AbortSignal.timeout(10000),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !Array.isArray(data?.properties) || data.properties.length === 0) {
+    return FALLBACK_PROPERTIES;
+  }
+  return data.properties;
+}
+
 export interface LeadSubmitResponse {
   success: boolean;
   message?: string;

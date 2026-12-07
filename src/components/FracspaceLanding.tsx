@@ -9,12 +9,15 @@ import {
   type MouseEvent,
 } from "react";
 import {
+  FALLBACK_PROPERTIES,
+  fetchFastSellingProperties,
   normalizeIndianPhone,
   sendPhoneOtp,
   submitLead,
   trackLeadEvent,
   validateLeadFields,
   verifyPhoneOtp,
+  type FeaturedProperty,
   type LeadField,
   type LeadFormErrors,
   type LeadFormValues,
@@ -57,6 +60,8 @@ export function FracspaceLanding() {
     id: string;
     token: string;
   } | null>(null);
+  const [properties, setProperties] =
+    useState<FeaturedProperty[]>(FALLBACK_PROPERTIES);
 
   const heroRef = useRef<HTMLDivElement>(null);
   const revealRef = useRef<HTMLButtonElement>(null);
@@ -76,6 +81,9 @@ export function FracspaceLanding() {
     if (param === "2" || param === "done") {
       setStep(param);
     }
+    fetchFastSellingProperties()
+      .then(setProperties)
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -477,6 +485,7 @@ export function FracspaceLanding() {
           submitting={submitting}
           values={values}
           errors={errors}
+          properties={properties}
           emailRef={emailRef}
           cityRef={cityRef}
           budgetRef={budgetRef}
@@ -496,7 +505,15 @@ export function FracspaceLanding() {
         )}
       </div>
 
-      {showDetails && <DetailsSections onScrollToTop={handleScrollToTop} />}
+      {showDetails && (
+        <DetailsSections
+          properties={properties}
+          onScrollToTop={handleScrollToTop}
+          onSelectProperty={(name) =>
+            updateField("interestedProperty", name)
+          }
+        />
+      )}
 
       <FloatingEnquiryWidget
         visible={showDetails && heroOutOfView}
@@ -504,6 +521,7 @@ export function FracspaceLanding() {
         submitting={submitting}
         values={values}
         errors={errors}
+        properties={properties}
         onFieldChange={updateField}
         onSubmit={handleSubmit}
       />
