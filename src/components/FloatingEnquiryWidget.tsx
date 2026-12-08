@@ -24,7 +24,10 @@ interface FloatingEnquiryWidgetProps {
   values: LeadFormValues;
   errors: LeadFormErrors;
   properties: FeaturedProperty[];
+  consent: boolean;
+  consentError: string;
   onFieldChange: (field: LeadField, value: string) => void;
+  onConsentChange: (checked: boolean) => void;
   onSubmit: (e: FormEvent<HTMLFormElement>) => void;
 }
 
@@ -35,7 +38,10 @@ export function FloatingEnquiryWidget({
   values,
   errors,
   properties,
+  consent,
+  consentError,
   onFieldChange,
+  onConsentChange,
   onSubmit,
 }: FloatingEnquiryWidgetProps) {
   const [open, setOpen] = useState(false);
@@ -246,6 +252,41 @@ export function FloatingEnquiryWidget({
                   {errors.timeline && (
                     <p id="fs-float-time-err" className="fs-err" role="alert">
                       {errors.timeline}
+                    </p>
+                  )}
+                </div>
+
+                <div className="fs-field">
+                  <label className="fs-consent" htmlFor="fs-float-consent">
+                    <input
+                      id="fs-float-consent"
+                      type="checkbox"
+                      checked={consent}
+                      onChange={(e) => onConsentChange(e.target.checked)}
+                      aria-invalid={!!consentError}
+                      aria-describedby="fs-float-consent-err"
+                      required
+                    />
+                    <span>
+                      I agree to Fracspace using my details to contact me about
+                      this enquiry, as per the{" "}
+                      <a
+                        href="https://www.fracspace.com/privacypolicy/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Privacy Policy
+                      </a>
+                      .
+                    </span>
+                  </label>
+                  {consentError && (
+                    <p
+                      id="fs-float-consent-err"
+                      className="fs-err"
+                      role="alert"
+                    >
+                      {consentError}
                     </p>
                   )}
                 </div>

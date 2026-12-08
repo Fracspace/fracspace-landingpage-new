@@ -241,18 +241,10 @@ export function FracspaceLanding() {
       const stepErrors = validateLeadFields(["name", "phone"], values);
       if (Object.keys(stepErrors).length > 0) {
         setErrors(stepErrors);
-        if (!consent) {
-          setConsentError("Please accept the Privacy Policy to continue.");
-        }
         focusLater(
           () => (stepErrors.name ? nameRef.current : phoneRef.current),
           0
         );
-        return;
-      }
-      if (!consent) {
-        setConsentError("Please accept the Privacy Policy to continue.");
-        focusLater(() => consentRef.current, 0);
         return;
       }
       if (!phoneVerified) {
@@ -274,7 +266,6 @@ export function FracspaceLanding() {
       focusLater(() => emailRef.current, 420);
     },
     [
-      consent,
       focusLater,
       handleSendOtp,
       handleVerifyOtp,
@@ -318,6 +309,9 @@ export function FracspaceLanding() {
 
       if (Object.keys(allErrors).length > 0) {
         setErrors(allErrors);
+        if (!consent) {
+          setConsentError("Please accept the Privacy Policy to continue.");
+        }
         focusLater(
           () =>
             allErrors.email
@@ -331,6 +325,12 @@ export function FracspaceLanding() {
                     : timeRef.current,
           0
         );
+        return;
+      }
+
+      if (!consent) {
+        setConsentError("Please accept the Privacy Policy to continue.");
+        focusLater(() => consentRef.current, 0);
         return;
       }
 
@@ -379,7 +379,7 @@ export function FracspaceLanding() {
           setErrors({ email: msg });
         });
     },
-    [enquirySession, focusLater, submitting, values]
+    [consent, enquirySession, focusLater, submitting, values]
   );
 
   const handleRevealMobile = useCallback(() => {
@@ -441,12 +441,9 @@ export function FracspaceLanding() {
           otpVerifying={otpVerifying}
           phoneVerified={phoneVerified}
           resendSeconds={resendSeconds}
-          consent={consent}
-          consentError={consentError}
           nameRef={nameRef}
           phoneRef={phoneRef}
           otpRef={otpRef}
-          consentRef={consentRef}
           revealRef={revealRef}
           onNameChange={(val) => updateField("name", val)}
           onPhoneChange={(val) => {
@@ -459,10 +456,6 @@ export function FracspaceLanding() {
               setOtpError("");
               setResendSeconds(0);
             }
-          }}
-          onConsentChange={(checked) => {
-            setConsent(checked);
-            if (checked && consentError) setConsentError("");
           }}
           onOtpChange={(val) => {
             setOtp(val);
@@ -486,13 +479,20 @@ export function FracspaceLanding() {
           values={values}
           errors={errors}
           properties={properties}
+          consent={consent}
+          consentError={consentError}
           emailRef={emailRef}
           cityRef={cityRef}
           budgetRef={budgetRef}
           propertyRef={propertyRef}
           timeRef={timeRef}
+          consentRef={consentRef}
           doneRef={doneRef}
           onFieldChange={updateField}
+          onConsentChange={(checked) => {
+            setConsent(checked);
+            if (checked && consentError) setConsentError("");
+          }}
           onBack={handleBack}
           onSubmit={handleSubmit}
         />
@@ -522,7 +522,13 @@ export function FracspaceLanding() {
         values={values}
         errors={errors}
         properties={properties}
+        consent={consent}
+        consentError={consentError}
         onFieldChange={updateField}
+        onConsentChange={(checked) => {
+          setConsent(checked);
+          if (checked && consentError) setConsentError("");
+        }}
         onSubmit={handleSubmit}
       />
     </main>

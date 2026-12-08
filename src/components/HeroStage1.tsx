@@ -24,17 +24,13 @@ interface HeroStage1Props {
   otpVerifying: boolean;
   phoneVerified: boolean;
   resendSeconds: number;
-  consent: boolean;
-  consentError: string;
   nameRef: RefObject<HTMLInputElement | null>;
   phoneRef: RefObject<HTMLInputElement | null>;
   otpRef: RefObject<HTMLInputElement | null>;
-  consentRef: RefObject<HTMLInputElement | null>;
   revealRef: RefObject<HTMLButtonElement | null>;
   onNameChange: (value: string) => void;
   onPhoneChange: (value: string) => void;
   onOtpChange: (value: string) => void;
-  onConsentChange: (checked: boolean) => void;
   onSendOtp: () => void;
   onVerifyOtp: () => void;
   onResetPhoneVerification: () => void;
@@ -55,17 +51,13 @@ export function HeroStage1({
   otpVerifying,
   phoneVerified,
   resendSeconds,
-  consent,
-  consentError,
   nameRef,
   phoneRef,
   otpRef,
-  consentRef,
   revealRef,
   onNameChange,
   onPhoneChange,
   onOtpChange,
-  onConsentChange,
   onSendOtp,
   onVerifyOtp,
   onResetPhoneVerification,
@@ -312,37 +304,6 @@ export function HeroStage1({
                   )}
                 </div>
               )}
-              <div className="fs-field">
-                <label className="fs-consent" htmlFor="fs-consent">
-                  <input
-                    id="fs-consent"
-                    ref={consentRef}
-                    type="checkbox"
-                    checked={consent}
-                    onChange={(e) => onConsentChange(e.target.checked)}
-                    aria-invalid={!!consentError}
-                    aria-describedby="fs-consent-err"
-                    required
-                  />
-                  <span>
-                    I agree to Fracspace using my details to contact me about
-                    this enquiry, as per the{" "}
-                    <a
-                      href="https://www.fracspace.com/privacypolicy/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Privacy Policy
-                    </a>
-                    .
-                  </span>
-                </label>
-                {consentError && (
-                  <p id="fs-consent-err" className="fs-err" role="alert">
-                    {consentError}
-                  </p>
-                )}
-              </div>
             </div>
 
             <button

@@ -24,13 +24,17 @@ interface HeroStage2Props {
   values: LeadFormValues;
   errors: LeadFormErrors;
   properties: FeaturedProperty[];
+  consent: boolean;
+  consentError: string;
   emailRef: RefObject<HTMLInputElement | null>;
   cityRef: RefObject<HTMLInputElement | null>;
   budgetRef: RefObject<HTMLSelectElement | null>;
   propertyRef: RefObject<HTMLSelectElement | null>;
   timeRef: RefObject<HTMLSelectElement | null>;
+  consentRef: RefObject<HTMLInputElement | null>;
   doneRef: RefObject<HTMLHeadingElement | null>;
   onFieldChange: (field: LeadField, value: string) => void;
+  onConsentChange: (checked: boolean) => void;
   onBack: () => void;
   onSubmit: (e: FormEvent<HTMLFormElement>) => void;
 }
@@ -42,13 +46,17 @@ export function HeroStage2({
   values,
   errors,
   properties,
+  consent,
+  consentError,
   emailRef,
   cityRef,
   budgetRef,
   propertyRef,
   timeRef,
+  consentRef,
   doneRef,
   onFieldChange,
+  onConsentChange,
   onBack,
   onSubmit,
 }: HeroStage2Props) {
@@ -323,6 +331,42 @@ export function HeroStage2({
                     {errors.timeline && (
                       <p id="fs-time-err" className="fs-err" role="alert">
                         {errors.timeline}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="fs-field">
+                    <label className="fs-consent" htmlFor="fs-s2-consent">
+                      <input
+                        id="fs-s2-consent"
+                        ref={consentRef}
+                        type="checkbox"
+                        checked={consent}
+                        onChange={(e) => onConsentChange(e.target.checked)}
+                        aria-invalid={!!consentError}
+                        aria-describedby="fs-s2-consent-err"
+                        required
+                      />
+                      <span>
+                        I agree to Fracspace using my details to contact me
+                        about this enquiry, as per the{" "}
+                        <a
+                          href="https://www.fracspace.com/privacypolicy/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Privacy Policy
+                        </a>
+                        .
+                      </span>
+                    </label>
+                    {consentError && (
+                      <p
+                        id="fs-s2-consent-err"
+                        className="fs-err"
+                        role="alert"
+                      >
+                        {consentError}
                       </p>
                     )}
                   </div>
